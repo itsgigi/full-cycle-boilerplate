@@ -12,6 +12,7 @@ export default function LoginButton() {
       provider: "github",
       options: {
         redirectTo: `${window.location.origin}/auth/callback`,
+        scopes: "repo",
       },
     });
 
@@ -25,7 +26,7 @@ export default function LoginButton() {
       <Image src={githubLogo} alt="GitHub" width={150} loading="eager" />
       <button
         onClick={login}
-        className="cursor-pointer rounded-full bg-green-800 p-2 px-4 text-white transition-all duration-150 hover:translate-y-0.5 hover:bg-green-700 hover:text-white active:scale-95"
+        className="cursor-pointer rounded-xl bg-green-800 p-2 px-4 text-white transition-all duration-150 hover:translate-y-0.5 hover:bg-green-700 hover:text-white active:scale-95"
       >
         Accedi a GitHub
       </button>

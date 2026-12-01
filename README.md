@@ -46,9 +46,45 @@ e2e/            test end-to-end
 docs/adr/       decisioni tecniche
 ```
 
-## RLS
+## Row Level Security (RLS)
 
-RLS (Row Level Security) è una regola del database che decide quali righe di una tabella ogni utente può leggere o modificare. Rende sicuro usare la anon key nel frontend, perché anche se la chiave è pubblica, l’accesso ai dati lo controllano le policy RLS.
+Per garantire la sicurezza e la protezione dei dati, è stata implementata la Row Level Security (RLS) sulle tabelle case_studies e repositories.
+Le policy consentono agli utenti autenticati di eseguire operazioni CRUD (Create, Read, Update, Delete) sui record di propria competenza.
+
+Tabella case_studies
+
+Sono state definite le seguenti policy:
+
+Policy Operazione Ruolo
+case_studies_select_own SELECT authenticated
+case_studies_insert_own INSERT authenticated
+case_studies_update_own UPDATE authenticated
+case_studies_delete_own DELETE authenticated
+Tabella repositories
+
+Sono state definite le seguenti policy:
+
+Policy Operazione Ruolo
+repositories_select_own SELECT authenticated
+repositories_insert_own INSERT authenticated
+repositories_update_own UPDATE authenticated
+repositories_delete_own DELETE authenticated
+Funzionamento delle policy
+
+Le policy sono organizzate per gestire le quattro principali operazioni sul database:
+
+SELECT: consente all'utente di visualizzare i propri record.
+INSERT: consente all'utente di inserire nuovi record associati al proprio account.
+UPDATE: consente all'utente di modificare esclusivamente i propri record.
+DELETE: consente all'utente di eliminare esclusivamente i propri record.
+
+Tutte le policy sono applicate al ruolo authenticated, riservando queste operazioni agli utenti autenticati.
+
+## Obiettivo della sicurezza
+
+L'utilizzo della Row Level Security permette di gestire l'accesso ai dati direttamente a livello di database, contribuendo a isolare i dati dei diversi utenti e impedendo accessi o modifiche non autorizzati.
+
+Questa configurazione aggiunge un ulteriore livello di sicurezza all'applicazione, centralizzando il controllo degli accessi all'interno del database.
 
 ## Decisioni tecniche
 
